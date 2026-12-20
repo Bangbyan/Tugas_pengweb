@@ -56,7 +56,7 @@ body {
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: #6b7280;
+  color: #4b5563;
   background-color: #f3f4f6;
   padding: 4px 10px;
   border-radius: 20px;
@@ -132,7 +132,7 @@ body {
 }
 
 .btn {
-  height: 38px;
+  height: 44px;
   padding: 0 22px;
   display: inline-flex;
   align-items: center;
@@ -148,13 +148,13 @@ body {
 }
 
 .btn-primary {
-  background-color: #2186ff;
-  border: 1px solid #2186ff;
+  background-color: #1565c0;
+  border: 1px solid #1565c0;
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background-color: #086bdc;
+  background-color: #0d47a1;
   transform: translateY(-1px);
 }
 

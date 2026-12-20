@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Masuk ke panel pengelolaan Warung UMKM untuk mengatur menu, pesanan, dan pendapatan warung Anda." />
+    <meta name="theme-color" content="#1565c0" />
     <title>Login - Warung UMKM</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
     <link rel="stylesheet" href="LoginPage.css" />
-
-    <!-- jQuery CDN -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
     <header class="navbar">
@@ -75,7 +81,7 @@
         <!-- User info card (shown after successful AJAX login) -->
         <div id="userInfoCard" class="user-info-card" style="display: none;">
           <div class="user-info-header">
-            <img id="userAvatar" src="" alt="Avatar" class="user-avatar" />
+            <img id="userAvatar" src="" alt="Avatar" class="user-avatar" width="52" height="52" decoding="async" />
             <div>
               <div id="userFullName" class="user-full-name"></div>
               <div id="userEmail" class="user-email-display"></div>
@@ -117,6 +123,8 @@
       </div>
     </div>
 
+    <!-- jQuery dimuat di akhir body agar tidak memblokir render awal -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
     // ==========================================
     // jQuery & AJAX Implementation – Login Page
@@ -189,10 +197,10 @@
               url: 'https://dummyjson.com/users/1',
               method: 'GET',
               success: function (userData) {
-                handleLoginSuccess('Farel', 'farel@warungumkm.com', userData.image || 'assets/momo masak.png', 'token_auth_farel_' + Date.now());
+                handleLoginSuccess('Farel', 'farel@warungumkm.com', userData.image || 'assets/momo-masak.webp', 'token_auth_farel_' + Date.now());
               },
               error: function () {
-                handleLoginSuccess('Farel', 'farel@warungumkm.com', 'assets/momo masak.png', 'token_auth_farel_123');
+                handleLoginSuccess('Farel', 'farel@warungumkm.com', 'assets/momo-masak.webp', 'token_auth_farel_123');
               },
               complete: function () {
                 $('.btn-login-text').show();
@@ -236,7 +244,7 @@
                 } else if (password.length >= 6) {
                   // Fallback for custom owner account entered
                   const displayName = username.charAt(0).toUpperCase() + username.slice(1);
-                  handleLoginSuccess(displayName, inputVal, 'assets/momo masak.png', 'token_warung_local');
+                  handleLoginSuccess(displayName, inputVal, 'assets/momo-masak.webp', 'token_warung_local');
                 } else {
                   showLoginError(xhr);
                 }
@@ -257,7 +265,7 @@
       function handleLoginSuccess(name, email, image, token) {
         showMessage('Login berhasil! Selamat datang, ' + name + '.', 'success');
 
-        $('#userAvatar').attr('src', image || 'assets/momo masak.png');
+        $('#userAvatar').attr('src', image || 'assets/momo-masak.webp');
         $('#userFullName').text(name);
         $('#userEmail').text(email);
 
@@ -265,7 +273,7 @@
         sessionStorage.setItem('warung_user', JSON.stringify({
           name: name,
           email: email,
-          image: image || 'assets/momo masak.png',
+          image: image || 'assets/momo-masak.webp',
           token: token
         }));
 

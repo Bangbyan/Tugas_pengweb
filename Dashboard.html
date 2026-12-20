@@ -3,18 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard Warung UMKM — pantau pesanan, kelola stok menu, dan catat riwayat transaksi warung Anda secara real-time.">
+    <meta name="theme-color" content="#1565c0">
     <title>Dashboard Warung UMKM</title>
 
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    </noscript>
   
     <!-- Dashboard.css -->
     <link rel="stylesheet" href="Dashboard.css">
-
-    <!-- jQuery CDN -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
 
@@ -336,11 +342,17 @@
     </div>
 
     <!-- ================= JAVASCRIPT & JQUERY CONTROLLER ================= -->
+    <!-- jQuery & utilitas dimuat di akhir body agar tidak memblokir render awal -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/warung-utils.js"></script>
     <script>
     // ==============================================================
     // Warung UMKM Dashboard Controller (jQuery + AJAX + Vanilla JS)
     // ==============================================================
     $(document).ready(function () {
+
+        // Alias fungsi murni dari js/warung-utils.js
+        const formatRupiah = WarungUtils.formatRupiah;
 
         // State variables
         let isStoreOpen = true;
@@ -350,6 +362,7 @@
         let completedTransactions = [];
         let menuCache = [];
         let searchDebounceTimer = null;
+        let activeSearchRequest = null;
 
         // ----------------------------------------------------------
         // 1. INITIALIZATION: User Profile & Date
@@ -369,7 +382,7 @@
                         $('#navProfileName').text(user.name);
                     }
                     if (user.image) {
-                        $('#navAvatar').html('<img src="' + user.image + '" alt="Avatar" class="avatar-img-round">');
+                        $('#navAvatar').html('<img src="' + user.image + '" alt="Avatar" class="avatar-img-round" width="36" height="36" decoding="async">');
                     }
                 } catch (e) {
                     console.error('Session parse error:', e);
@@ -480,7 +493,7 @@
                             description: (r.cuisine || 'Tradisional') + ' • ' + (r.difficulty || 'Mudah'),
                             price: Math.floor(r.caloriesPerServing * 120 + 15000), // approximate IDR
                             stock: r.servings || 10,
-                            thumbnail: r.image || 'assets/momo masak.png',
+                            thumbnail: r.image || 'assets/momo-masak.webp',
                             category: 'Resep Makanan'
                         }));
                         menuCache = items;
@@ -510,6 +523,8 @@
         }
 
         // Render product items into the grid
+        // Optimasi DOM: seluruh kartu disusun sebagai satu string HTML lalu
+        // diinjeksi sekali (satu operasi tulis DOM), bukan append per item.
         function renderCatalog(items) {
             const $grid = $('#productsGrid');
             $grid.empty();
@@ -520,13 +535,16 @@
             }
             $('#catalogEmpty').hide();
 
-            items.forEach(function (item) {
+            let cardsHtml = '';
+            items.forEach(function (item, index) {
                 const formattedPrice = formatRupiah(item.price);
                 const isOutOfStock = (item.stock || 0) <= 0;
-                const cardHtml = `
+                // Gambar di area awal dimuat langsung; sisanya lazy-load
+                const loadingAttr = index < 4 ? 'eager' : 'lazy';
+                cardsHtml += `
                     <div class="product-card" data-id="${item.id}">
                         <div class="product-thumb-wrapper">
-                            <img src="${item.thumbnail}" alt="${item.title}" class="product-thumb" onerror="this.src='assets/momo masak.png'">
+                            <img src="${item.thumbnail}" alt="${item.title}" class="product-thumb" width="300" height="150" loading="${loadingAttr}" decoding="async" onerror="this.src='assets/momo-masak.webp'">
                             <span class="product-badge">${item.category || 'Menu'}</span>
                         </div>
                         <div class="product-info">
@@ -553,8 +571,8 @@
                         </div>
                     </div>
                 `;
-                $grid.append(cardHtml);
             });
+            $grid.html(cardsHtml);
         }
 
         // Category filter click
@@ -577,14 +595,21 @@
 
             clearTimeout(searchDebounceTimer);
             searchDebounceTimer = setTimeout(function () {
+                // Batalkan request pencarian sebelumnya yang belum selesai
+                // agar respons lama tidak menimpa hasil pencarian terbaru.
+                if (activeSearchRequest && activeSearchRequest.readyState !== 4) {
+                    activeSearchRequest.abort();
+                }
+
                 if (query.length === 0) {
+                    $('#catalogLoading').hide();
                     renderCatalog(menuCache);
                     return;
                 }
 
                 $('#catalogLoading').show();
                 // AJAX search endpoint
-                $.ajax({
+                activeSearchRequest = $.ajax({
                     url: 'https://dummyjson.com/products/search?q=' + encodeURIComponent(query),
                     method: 'GET',
                     success: function (data) {
@@ -600,7 +625,8 @@
                         }));
                         renderCatalog(items);
                     },
-                    error: function () {
+                    error: function (xhr, status) {
+                        if (status === 'abort') return; // abaikan request yang sengaja dibatalkan
                         $('#catalogLoading').hide();
                         showToast('Pencarian gagal dimuat.', 'error');
                     }
@@ -743,11 +769,7 @@
             const now = new Date();
             const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
-            let orderTotal = 0;
-            items.forEach(it => {
-                const qty = it.quantity || 1;
-                orderTotal += it.price * qty;
-            });
+            const orderTotal = WarungUtils.computeOrderTotal(items);
 
             const newOrder = {
                 id: orderId,
@@ -1014,7 +1036,7 @@
                         description: desc || 'Menu spesial warung baru.',
                         price: price,
                         stock: stock,
-                        thumbnail: 'assets/momo masak.png',
+                        thumbnail: 'assets/momo-masak.webp',
                         category: category
                     };
 
@@ -1064,10 +1086,6 @@
                 $toast.removeClass('toast-show');
                 setTimeout(() => $toast.remove(), 300);
             }, 4000);
-        }
-
-        function formatRupiah(number) {
-            return 'Rp ' + Number(number).toLocaleString('id-ID');
         }
 
     });

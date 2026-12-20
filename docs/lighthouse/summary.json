@@ -1,0 +1,443 @@
+{
+  "before": {
+    "dashboard-desktop": {
+      "formFactor": "desktop",
+      "fetchTime": "2026-12-20T09:46:36.468Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 90
+      },
+      "metrics": {
+        "fcp": "0.6 s",
+        "lcp": "0.6 s",
+        "tbt": "0 ms",
+        "cls": "0.01",
+        "si": "0.6 s",
+        "tti": "0.6 s"
+      },
+      "failingWeightedPerf": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.99,
+          "displayValue": "0.6 s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.99,
+          "displayValue": "0.6 s"
+        }
+      ],
+      "failedOther": {
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0
+          }
+        ]
+      },
+      "renderBlocking": [
+        {
+          "url": "https://code.jquery.com/jquery-3.7.1.min.js",
+          "wastedMs": 332
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "wastedMs": 269
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+          "wastedMs": 297
+        },
+        {
+          "url": "http://127.0.0.1:8080/Dashboard.css",
+          "wastedMs": 82
+        }
+      ]
+    },
+    "dashboard-mobile": {
+      "formFactor": "mobile",
+      "fetchTime": "2026-12-20T09:47:00.292Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 90
+      },
+      "metrics": {
+        "fcp": "2.2 s",
+        "lcp": "2.2 s",
+        "tbt": "0 ms",
+        "cls": "0.026",
+        "si": "2.2 s",
+        "tti": "3.0 s"
+      },
+      "failingWeightedPerf": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.79,
+          "displayValue": "2.2 s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.95,
+          "displayValue": "2.2 s"
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.99,
+          "displayValue": "2.2 s"
+        }
+      ],
+      "failedOther": {
+        "accessibility": [],
+        "best-practices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0
+          }
+        ]
+      },
+      "renderBlocking": [
+        {
+          "url": "https://code.jquery.com/jquery-3.7.1.min.js",
+          "wastedMs": 1156
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "wastedMs": 817
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+          "wastedMs": 943
+        },
+        {
+          "url": "http://127.0.0.1:8080/Dashboard.css",
+          "wastedMs": 451
+        }
+      ]
+    },
+    "landing-desktop": {
+      "formFactor": "desktop",
+      "fetchTime": "2026-12-20T09:45:10.901Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 100,
+        "accessibility": 90,
+        "best-practices": 96,
+        "seo": 90
+      },
+      "metrics": {
+        "fcp": "0.5 s",
+        "lcp": "0.5 s",
+        "tbt": "0 ms",
+        "cls": "0.003",
+        "si": "0.6 s",
+        "tti": "0.5 s"
+      },
+      "failingWeightedPerf": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.99,
+          "displayValue": "0.5 s"
+        }
+      ],
+      "failedOther": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0
+          }
+        ],
+        "best-practices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0
+          }
+        ]
+      },
+      "renderBlocking": [
+        {
+          "url": "https://code.jquery.com/jquery-3.7.1.min.js",
+          "wastedMs": 322
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "wastedMs": 266
+        }
+      ]
+    },
+    "landing-mobile": {
+      "formFactor": "mobile",
+      "fetchTime": "2026-12-20T09:46:13.125Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 99,
+        "accessibility": 90,
+        "best-practices": 96,
+        "seo": 90
+      },
+      "metrics": {
+        "fcp": "1.7 s",
+        "lcp": "1.7 s",
+        "tbt": "0 ms",
+        "cls": "0.016",
+        "si": "1.7 s",
+        "tti": "1.7 s"
+      },
+      "failingWeightedPerf": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.92,
+          "displayValue": "1.7 s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.99,
+          "displayValue": "1.7 s"
+        }
+      ],
+      "failedOther": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0
+          }
+        ],
+        "best-practices": [
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0
+          }
+        ]
+      },
+      "renderBlocking": [
+        {
+          "url": "https://code.jquery.com/jquery-3.7.1.min.js",
+          "wastedMs": 981
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "wastedMs": 815
+        },
+        {
+          "url": "http://127.0.0.1:8080/LandingPage.css",
+          "wastedMs": 152
+        }
+      ]
+    }
+  },
+  "after": {
+    "dashboard-desktop": {
+      "formFactor": "desktop",
+      "fetchTime": "2026-12-20T09:52:09.303Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "0.6 s",
+        "lcp": "0.6 s",
+        "tbt": "0 ms",
+        "cls": "0.01",
+        "si": "0.6 s",
+        "tti": "0.6 s"
+      },
+      "failingWeightedPerf": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.99,
+          "displayValue": "0.6 s"
+        }
+      ],
+      "failedOther": {
+        "accessibility": [],
+        "best-practices": [],
+        "seo": []
+      },
+      "renderBlocking": [
+        {
+          "url": "https://code.jquery.com/jquery-3.7.1.min.js",
+          "wastedMs": 322
+        },
+        {
+          "url": "http://127.0.0.1:8080/js/warung-utils.js",
+          "wastedMs": 83
+        }
+      ]
+    },
+    "dashboard-mobile": {
+      "formFactor": "mobile",
+      "fetchTime": "2026-12-20T09:51:50.421Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "2.0 s",
+        "lcp": "2.1 s",
+        "tbt": "0 ms",
+        "cls": "0.026",
+        "si": "2.0 s",
+        "tti": "2.1 s"
+      },
+      "failingWeightedPerf": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.85,
+          "displayValue": "2.0 s"
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.95,
+          "displayValue": "2.1 s"
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.99,
+          "displayValue": "2.0 s"
+        }
+      ],
+      "failedOther": {
+        "accessibility": [],
+        "best-practices": [],
+        "seo": []
+      },
+      "renderBlocking": [
+        {
+          "url": "https://code.jquery.com/jquery-3.7.1.min.js",
+          "wastedMs": 981
+        },
+        {
+          "url": "http://127.0.0.1:8080/Dashboard.css",
+          "wastedMs": 152
+        },
+        {
+          "url": "http://127.0.0.1:8080/js/warung-utils.js",
+          "wastedMs": 302
+        }
+      ]
+    },
+    "landing-desktop": {
+      "formFactor": "desktop",
+      "fetchTime": "2026-12-20T09:51:31.480Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "0.2 s",
+        "lcp": "0.2 s",
+        "tbt": "0 ms",
+        "cls": "0.003",
+        "si": "0.4 s",
+        "tti": "0.2 s"
+      },
+      "failingWeightedPerf": [],
+      "failedOther": {
+        "accessibility": [],
+        "best-practices": [],
+        "seo": []
+      },
+      "renderBlocking": []
+    },
+    "landing-mobile": {
+      "formFactor": "mobile",
+      "fetchTime": "2026-12-20T09:51:11.674Z",
+      "lighthouseVersion": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "categories": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": "0.8 s",
+        "lcp": "0.8 s",
+        "tbt": "20 ms",
+        "cls": "0.016",
+        "si": "0.8 s",
+        "tti": "1.5 s"
+      },
+      "failingWeightedPerf": [],
+      "failedOther": {
+        "accessibility": [],
+        "best-practices": [],
+        "seo": []
+      },
+      "renderBlocking": [
+        {
+          "url": "http://127.0.0.1:8080/LandingPage.css",
+          "wastedMs": 151
+        }
+      ]
+    }
+  }
+}

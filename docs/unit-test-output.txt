@@ -1,0 +1,33 @@
+PASS tests/warung-utils.test.js
+  formatRupiah
+    √ happy path: memformat angka ribuan menjadi Rupiah dengan pemisah titik (32 ms)
+    √ happy path: memformat angka jutaan dengan dua pemisah ribuan (1 ms)
+    √ happy path: menerima angka dalam bentuk string numerik (1 ms)
+    √ edge case: angka nol tetap menghasilkan Rp 0
+    √ edge case: nilai di bawah seribu tidak diberi pemisah
+    √ edge case: angka negatif tetap diformat dengan tanda minus (1 ms)
+    √ edge case: angka desimal memakai koma sesuai locale Indonesia
+    √ invalid input: NaN, undefined, teks, dan Infinity dikembalikan menjadi Rp 0
+  calculatePasswordStrength
+    √ happy path: kata sandi panjang dengan huruf besar, kecil, angka, dan simbol memperoleh skor maksimal 4 (1 ms)
+    √ happy path: kata sandi 8 karakter huruf kecil dan angka memperoleh skor 2 (1 ms)
+    √ happy path: kata sandi dengan huruf besar, kecil, dan angka memperoleh skor 3
+    √ edge case: kata sandi kosong memperoleh skor 0 (1 ms)
+    √ edge case: kata sandi 8 karakter huruf kecil semua hanya memperoleh skor 1
+    √ edge case: kata sandi 12 karakter tanpa angka dan simbol memperoleh skor 3
+    √ edge case: skor dibatasi maksimal 4 walau semua aturan terpenuhi
+    √ invalid input: null, undefined, angka, dan objek menghasilkan skor 0 (1 ms)
+  computeOrderTotal
+    √ happy path: menghitung total satu item dengan kuantitas lebih dari satu
+    √ happy path: menjumlahkan beberapa item dan memakai kuantitas default 1 bila tidak diisi (1 ms)
+    √ happy path: mendukung harga desimal
+    √ edge case: daftar kosong menghasilkan total 0
+    √ edge case: kuantitas 0 dianggap 1 sehingga harga item tetap dihitung
+    √ edge case: item null di dalam array dilewati tanpa error
+    √ invalid input: argumen yang bukan array menghasilkan total 0 (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        0.878 s, estimated 1 s
+Ran all test suites.

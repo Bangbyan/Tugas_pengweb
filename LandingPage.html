@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Warung UMKM — aplikasi pengelolaan warung untuk mencatat pesanan, stok menu, dan pendapatan harian pemilik usaha kecil.">
+    <meta name="theme-color" content="#1565c0">
     <title>Warung | UMKM</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font dimuat non-blocking agar tidak menahan render halaman -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    </noscript>
 
     <!-- LandingPage.css -->
     <link rel="stylesheet" href="LandingPage.css">
-
-    <!-- jQuery CDN -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
 
@@ -24,8 +29,8 @@
             <span class="brand-category">UMKM</span>
         </div>
         <!-- Live System Status via AJAX -->
-        <div id="systemStatusBadge" class="landing-status-badge">
-            <span class="status-indicator-dot"></span>
+        <div id="systemStatusBadge" class="landing-status-badge" role="status" aria-live="polite">
+            <span class="status-indicator-dot" aria-hidden="true"></span>
             <span id="systemStatusText">Menghubungkan server...</span>
         </div>
     </header>
@@ -72,6 +77,8 @@
         </section>
     </main>
 
+    <!-- jQuery CDN dimuat di akhir body agar tidak memblokir render awal -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
     // ==========================================
     // Landing Page Controller (jQuery + AJAX)
